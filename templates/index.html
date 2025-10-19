@@ -1,0 +1,30 @@
+{{define "index"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Palace Shop</title>
+  <link rel="stylesheet" href="/static/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-center">
+      <img src="/static/assets/img/logo/1.png" alt="Logo" class="logo">
+    </div>
+    <a href="/ajouter" class="btn">Ajouter un produit</a>
+  </header>
+
+  <main class="produits">
+    {{range .}}
+    <div class="produit">
+      <img src="{{.Image}}" alt="{{.Nom}}">
+      <h2>{{.Nom}}</h2>
+      <p>{{printf "%.2f" .Prix}} €</p>
+      {{if .Reduction}}<span class="reduc">En réduction</span>{{end}}
+      <a href="/produit?id={{.ID}}" class="btn">Voir le produit</a>
+    </div>
+    {{end}}
+  </main>
+</body>
+</html>
+{{end}}

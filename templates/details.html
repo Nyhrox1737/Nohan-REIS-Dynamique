@@ -1,0 +1,33 @@
+{{define "details"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>{{.Nom}} - Détails</title>
+  <link rel="stylesheet" href="/static/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-center">
+      <img src="/static/assets/img/logo/1.png" alt="Logo" class="logo">
+    </div>
+    <a href="/" class="btn">← Retour</a>
+  </header>
+
+  <main class="details">
+    <img src="{{.Image}}" alt="{{.Nom}}">
+    <div>
+      <h2>{{.Nom}}</h2>
+      <p class="prix">{{printf "%.2f" .Prix}} €</p>
+      {{if .Reduction}}<p class="reduc">Ce produit est en réduction</p>{{end}}
+      <p class="desc">{{.Description}}</p>
+
+      <form action="/supprimer" method="post">
+        <input type="hidden" name="id" value="{{.ID}}">
+        <button type="submit" class="btn-suppr">Supprimer</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
+{{end}}

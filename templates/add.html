@@ -1,0 +1,40 @@
+{{define "add"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajouter un produit</title>
+  <link rel="stylesheet" href="/static/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-center">
+      <img src="/static/assets/img/logo/1.png" alt="Logo" class="logo">
+    </div>
+    <a href="/" class="btn">← Retour</a>
+  </header>
+
+  <main class="form-container">
+    <form action="/ajouterForm" method="post" enctype="multipart/form-data">
+      <label>Nom :</label>
+      <input type="text" name="nom" required>
+
+      <label>Prix (€) :</label>
+      <input type="number" name="prix" step="0.01" required>
+
+      <label>Description :</label>
+      <textarea name="description" required></textarea>
+
+      <label>Image :</label>
+      <input type="file" name="image" accept="image/*">
+
+      <label>
+        <input type="checkbox" name="reduction"> En réduction
+      </label>
+
+      <button type="submit" class="btn">Ajouter</button>
+    </form>
+  </main>
+</body>
+</html>
+{{end}}
